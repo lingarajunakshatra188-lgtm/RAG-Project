@@ -5,9 +5,18 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_qdrant import FastEmbedSparse, QdrantVectorStore, RetrievalMode
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-# 1. Load Gemini API Key
 load_dotenv()
-os.environ["GOOGLE_API_KEY"] = os.getenv("GEMINI_API_KEY", "")
+
+try:
+    api_key = st.secrets["GOOGLE_API_KEY"]
+except Exception:
+    api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+
+if not api_key:
+    st.error("Gemini API key is missing. Please configure Streamlit Secrets.")
+    st.stop()
+
+os.environ["GOOGLE_API_KEY"] = api_key
 
 st.set_page_config(page_title="Hybrid RAG Assistant", page_icon="🤖")
 st.title("🤖 Qdrant Hybrid RAG Assistant")
