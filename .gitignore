@@ -1,0 +1,8 @@
+#virtual environment
+myenv/
+.myenv/
+#secrete key
+.env
+#python chache files
+__pycache__/
+.pyc
